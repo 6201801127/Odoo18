@@ -1,0 +1,35 @@
+<odoo>
+
+    <record id="view_account_move_send_wizard_inherit_bcc" model="ir.ui.view">
+        <field name="name">account.move.send.wizard.bcc</field>
+        <field name="model">account.move.send.wizard</field>
+        <field name="inherit_id" ref="account.account_move_send_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mail_partner_ids']/.."
+                   position="after">
+                <newline/>
+                <label for="partner_cc_ids" string="Cc"/>
+                <div>
+                    <field name="partner_cc_ids"
+                           widget="many2many_tags_email"
+                           placeholder="Add CC recipients..."
+                           options="{'no_quick_create': True}"
+                           context="{'show_email': True, 'form_view_ref': 'base.view_partner_simple_form'}"/>
+                </div>
+                <newline/>
+                <label for="partner_bcc_ids" string="Bcc"/>
+                <div>
+                    <field name="partner_bcc_ids"
+                           widget="many2many_tags_email"
+                           placeholder="Add BCC recipients..."
+                           options="{'no_quick_create': True}"
+                           context="{'show_email': True, 'form_view_ref': 'base.view_partner_simple_form'}"/>
+                </div>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

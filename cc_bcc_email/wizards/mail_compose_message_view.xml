@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="email_compose_message_wizard_inherit_form">
+        <field name="name">mail.compose.message.form.inherit</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form" />
+        <field name="arch" type="xml">
+            <!-- Hide follower list on sale orders: it lists discussion subscribers,
+                 not the email To field, and confuses users (shows 3 names vs 1 tag). -->
+            <xpath expr="//widget[@name='mail_composer_recipient_list']" position="attributes">
+                <attribute name="invisible">not model or composition_mode == 'mass_mail' or model == 'sale.order'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_ids']/.." position="after">
+                <field
+                    name="partner_cc_ids"
+                    widget="many2many_tags_email"
+                    context="{'force_email':True, 'show_email':True}"
+                    invisible="composition_mode != 'comment' or subtype_is_log == True"
+                />
+                <field
+                    name="partner_bcc_ids"
+                    widget="many2many_tags_email"
+                    context="{'force_email':True, 'show_email':True}"
+                    invisible="composition_mode != 'comment' or subtype_is_log == True"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
